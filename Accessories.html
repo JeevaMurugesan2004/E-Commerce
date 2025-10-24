@@ -1,0 +1,187 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <link rel="stylesheet" href="index.css">
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/jquery/3.7.1/jquery.min.js"
+    integrity="sha512-v2CJ7UaYy4JwqLDIrZUI/4hqeoQieOmAZNXBeQyjo21dadnwR+8ZaIJVT8EE2iyI61OV8e6M8PP2/4hpQINQ/g=="
+    crossorigin="anonymous" referrerpolicy="no-referrer"></script>
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/7.0.0/css/all.min.css"
+    integrity="sha512-DxV+EoADOkOygM4IR9yXP8Sb2qwgidEmeqAEmDKIOfPRQZOWbXCzLC6vjbZyy0vPisbH2SyW27+ddLVCN+OMzQ=="
+    crossorigin="anonymous" referrerpolicy="no-referrer" />
+  <title>JK SHOPS</title>
+  <link rel="icon" href="1.png">
+</head>
+
+<body>
+  <nav class="navbar">
+    <div class="logo">
+      <h1>JK SHOPS</h1>
+    </div>
+    <div class="search-container">
+      <input type="text" id="searchInput" placeholder="Search products...">
+      <button id="searchBtn"><i class="fas fa-search"></i></button>
+    </div>
+    <ul class="menu">
+      <li><a href="index.html" class="active">Home</a></li>
+      <li><a href="#">Electronics</a>
+        <ul>
+          <li><a href="Mobiles.html">Mobiles</a></li>
+          <li><a href="Accessories.html">Accessories</a></li>
+        </ul>
+      </li>
+      <li><a href="">Home Appliances</a>
+        <ul>
+          <li><a href="Kitchen.html">Kitchen</a></li>
+          <li><a href="LivingRoom.html">Living Room</a></li>
+          <li><a href="Bedroom.html">Bedroom</a></li>
+        </ul>
+      </li>
+      <li><a href="">Fashion</a>
+        <ul>
+          <li><a href="Men.html">Men</a></li>
+          <li><a href="Woman.html">Women</a></li>
+          <li><a href="Kids.html">Kids</a></li>
+        </ul>
+      </li>
+      <li class="cart-icon">
+        <a href="cart.html"><i class="fas fa-shopping-cart"></i></a>
+        <span id="cartCount" class="cart-count">0</span>
+      </li>
+      <li><a href="1log.html">Logout</a></li>
+    </ul>
+    <!-- for responsive button-->
+    <div class="menu-btn">
+      <i class="fa fa-bars"></i>
+    </div>
+  </nav>
+  <section class="sec">
+    <div class="products">
+      <!--Card Start-->
+      <div class="card" data-name="Apple AirPods Pro" data-price="24990" data-stock="5">
+        <div class="img"><img src="a1airpods.png" alt="AirPods"></div>
+        <div class="title">Apple AirPods Pro</div>
+        <div class="box">
+          <div class="price">₹ 24,990</div>
+          <button class="btn cart-btn">Add to Cart</button>
+          <button class="btn">Buy Now</button>
+        </div>
+      </div>
+      <!--Card end-->
+
+      <!--Card Start-->
+      <div class="card" data-name="Iphone Backcover" data-price="14999" data-stock="5">
+        <div class="img"><img src="a1backcover.png" alt="Iphone Backcover"></div>
+        <div class="title">Iphone Backcover</div>
+        <div class="box">
+          <div class="price">₹ 14,999</div>
+          <button class="btn cart-btn">Add to Cart</button>
+          <button class="btn">Buy Now</button>
+        </div>
+      </div>
+      <!--Card end-->
+
+      <!--Card Start-->
+      <div class="card" data-name="Laptop Bag" data-price="2499" data-stock="5">
+        <div class="img"><img src="a1bag.png" alt="Laptop Bag"></div>
+        <div class="title">Laptop Bag</div>
+        <div class="box">
+          <div class="price">₹ 2,499</div>
+          <button class="btn cart-btn">Add to Cart</button>
+          <button class="btn">Buy Now</button>
+        </div>
+      </div>
+      <!--Card end-->
+
+      <!--Card Start-->
+      <div class="card" data-name="HeadPhone" data-price="6699" data-stock="5">
+        <div class="img"><img src="a1headphone.png" alt="HeadPhone"></div>
+        <div class="title">HeadPhone</div>
+        <div class="box">
+          <div class="price">₹ 6,699</div>
+          <button class="btn cart-btn">Add to Cart</button>
+          <button class="btn">Buy Now</button>
+        </div>
+      </div>
+      <!--Card end-->
+
+      <!--Card Start-->
+      <div class="card" data-name="Laptop Stand" data-price="999" data-stock="5">
+        <div class="img"><img src="a1laptopstand.png" alt="Laptop Stand"></div>
+        <div class="title">Laptop Stand</div>
+        <div class="box">
+          <div class="price">₹ 999</div>
+          <button class="btn cart-btn">Add to Cart</button>
+          <button class="btn">Buy Now</button>
+        </div>
+      </div>
+      <!--Card end-->
+
+      <!--Card Start-->
+      <div class="card" data-name="Laptop Bag 2" data-price="3999" data-stock="5">
+        <div class="img"><img src="a1laptopbag.png" alt="Laptop Bag"></div>
+        <div class="title">Laptop Bag</div>
+        <div class="box">
+          <div class="price">₹ 3,999</div>
+          <button class="btn cart-btn">Add to Cart</button>
+          <button class="btn">Buy Now</button>
+        </div>
+      </div>
+      <!--Card end-->
+    </div>
+  </section>
+  <footer>
+    <p>Copyright at <a href="index.html">JK SHOPS</a></p>
+  </footer>
+  <script>
+    function updateCartCount() {
+      const cart = JSON.parse(localStorage.getItem('cartItems') || '[]');
+      const totalItems = cart.reduce((sum, item) => sum + item.quantity, 0);
+      document.getElementById('cartCount').textContent = totalItems;
+    }
+
+    document.addEventListener('DOMContentLoaded', () => {
+      updateCartCount();
+    });
+
+    document.querySelectorAll('.cart-btn').forEach(button => {
+      button.addEventListener('click', function () {
+        const card = button.closest('.card');
+        let stock = parseInt(card.dataset.stock);
+
+        if (stock > 0) {
+          const name = card.dataset.name;
+          const price = card.dataset.price;
+
+          let cart = JSON.parse(localStorage.getItem('cartItems') || '[]');
+
+          const existingProduct = cart.find(item => item.name === name);
+          if (existingProduct) {
+            existingProduct.quantity += 1;
+          } else {
+            cart.push({ name, price, quantity: 1 });
+          }
+
+          localStorage.setItem('cartItems', JSON.stringify(cart));
+
+          stock--;
+          card.dataset.stock = stock;
+          alert(name + ' added to cart! Remaining stock: ' + stock);
+
+          if (stock === 0) {
+            button.disabled = true;
+            button.innerText = 'Out of Stock';
+          }
+
+          updateCartCount();
+        } else {
+          alert('Sorry, this product is out of stock!');
+        }
+      });
+    });
+  </script>
+</body>
+
+</html>

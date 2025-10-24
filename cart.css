@@ -1,0 +1,327 @@
+/* ================================================
+   RESET & GLOBAL STYLES
+================================================ */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: sans-serif;
+}
+
+body {
+    height: 100%;
+    background-color: #fafafa;
+}
+
+/* ================================================
+   NAVBAR
+================================================ */
+.navbar {
+    padding: 20px 5%;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    position: sticky;
+    top: 0;
+    z-index: 999;
+    background-color: #f1f1f2;
+    box-shadow: 0 0 14px rgba(0, 0, 0, 0.3);
+}
+
+.navbar .logo h1 {
+    color: #424144;
+    font-size: 30px;
+    border-bottom: 4px solid #fd6561;
+}
+
+.navbar .menu {
+    list-style: none;
+    display: flex;
+}
+
+.navbar .menu li {
+    margin-left: 20px;
+}
+
+.navbar .menu li a {
+    text-decoration: none;
+    color: #424144;
+    font-weight: bold;
+    font-size: 18px;
+    transition: border-bottom 0.2s;
+}
+
+.navbar .menu li a.active {
+    border-bottom: 4px solid #f63e4e;
+}
+
+/* ================================================
+   SECTION HEADING
+================================================ */
+.sec h2 {
+    text-align: center;
+    margin: 20px 0;
+    color: #424144;
+}
+
+/* ================================================
+   CART PRODUCTS CONTAINER
+================================================ */
+.products {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 20px;
+    padding: 20px 0;
+}
+
+/* ================================================
+   CART CARDS
+================================================ */
+.products .card {
+    width: 310px;
+    max-width: 300px;
+    background: #f5f5f5;
+    border-radius: 12px;
+    padding: 10px;
+    margin-bottom: 20px;
+    flex: 1 1 250px;
+    box-shadow: 0 10px 20px rgba(0, 0, 0, 0.15);
+    transition: transform 0.3s ease, box-shadow 0.3s ease;
+}
+
+.products .card:hover {
+    transform: translateY(-8px) scale(1.03);
+    box-shadow: 0 15px 25px rgba(0, 0, 0, 0.25);
+}
+
+.products .card .title {
+    font-weight: 700;
+    font-size: 18px;
+    color: #424144;
+    margin-bottom: 10px;
+    padding: 0 10px;
+}
+
+/* ================================================
+   PRICE, QUANTITY & REMOVE SECTION
+================================================ */
+.products .card .box {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+    padding: 10px;
+    gap: 10px;
+}
+
+.products .card .box .price {
+    color: #f63e4e;
+    font-size: 18px;
+    font-weight: bold;
+}
+
+/* Quantity Buttons */
+.qty-btn {
+    padding: 5px 10px;
+    margin: 0 5px;
+    border: 1px solid #424144;
+    border-radius: 5px;
+    background: transparent;
+    font-weight: bold;
+    cursor: pointer;
+    transition: all 0.2s ease;
+}
+
+.qty-btn:hover {
+    background-color: #424144;
+    color: #fff;
+}
+
+/* Remove Button */
+.remove-btn {
+    font-size: 13px;
+    color: #fff;
+    background-color: #f63e4e;
+    border: none;
+    padding: 8px 12px;
+    border-radius: 20px;
+    cursor: pointer;
+    transition: background-color 0.3s;
+}
+
+.remove-btn:hover {
+    background-color: #d63645;
+}
+
+/* ================================================
+   TOTAL PRICE
+================================================ */
+#totalPrice {
+    text-align: center;
+    font-size: 20px;
+    font-weight: 700;
+    margin-top: 20px;
+    color: #424144;
+}
+
+/* ================================================
+   FOOTER
+================================================ */
+footer {
+    background-color: #f3f4f6;
+    height: 10vh;
+}
+
+footer p {
+    text-align: center;
+    line-height: 10vh;
+}
+
+footer p a {
+    text-decoration: none;
+    color: #f63e4e;
+    font-weight: bold;
+}
+
+/* ================================================
+   PAYMENT MODAL
+================================================ */
+.payment-modal {
+    display: none;
+    position: fixed;
+    inset: 0;
+    background-color: rgba(0, 0, 0, 0.6);
+    justify-content: center;
+    align-items: center;
+    z-index: 1000;
+}
+
+/* Modal Content */
+.payment-content {
+    background: #fff;
+    padding: 25px;
+    border-radius: 15px;
+    width: 320px;
+    text-align: center;
+    position: relative;
+    box-shadow: 0 4px 15px rgba(0, 0, 0, 0.2);
+}
+
+/* Close Button */
+#closePayment {
+    position: absolute;
+    top: 10px;
+    right: 15px;
+    font-size: 24px;
+    font-weight: bold;
+    color: #f63e4e;
+    cursor: pointer;
+    transition: color 0.3s;
+}
+
+#closePayment:hover {
+    color: #d92d3d;
+}
+
+/* Modal Headings */
+.payment-content h3,
+.payment-content h4 {
+    color: #f63e4e;
+    margin-bottom: 15px;
+    border-bottom: 2px solid #f63e4e;
+    display: inline-block;
+    padding-bottom: 5px;
+}
+
+/* Input Fields & Dropdown */
+.payment-content input,
+.payment-content select {
+    width: 100%;
+    padding: 8px;
+    margin: 6px 0;
+    border: 1px solid #ccc;
+    border-radius: 8px;
+}
+
+/* Pay Button */
+.payment-content .btn {
+    background-color: #f63e4e;
+    color: #fff;
+    padding: 10px 20px;
+    border: none;
+    border-radius: 8px;
+    cursor: pointer;
+    margin-top: 10px;
+    transition: background-color 0.3s;
+}
+
+.payment-content .btn:hover {
+    background-color: #d92d3d;
+}
+
+/* Success Message */
+#successMsg {
+    color: green;
+    display: none;
+    margin-top: 10px;
+}
+
+/* ================================================
+   RESPONSIVE DESIGN
+================================================ */
+@media screen and (max-width: 500px) {
+    .products .card {
+        max-width: 90%;
+        flex: 1 1 100%;
+    }
+
+    .payment-content {
+        width: 90%;
+    }
+}
+
+.row {
+    display: flex;
+    gap: 10px;
+}
+
+.row input {
+    flex: 1;
+}
+
+.payment-methods {
+    display: flex;
+    justify-content: space-between;
+    gap: 10px;
+    flex-wrap: wrap;
+    margin: 10px 0;
+}
+
+.payment-methods .method {
+    background: #f5f5f5;
+    border: 2px solid transparent;
+    border-radius: 10px;
+    padding: 10px 15px;
+    cursor: pointer;
+    transition: 0.3s;
+    flex: 1;
+    text-align: center;
+}
+
+.payment-methods .method:hover {
+    background: #e0e0e0;
+}
+
+.payment-methods input[type="radio"] {
+    display: none;
+}
+
+.payment-methods input[type="radio"]:checked+i,
+.payment-methods input[type="radio"]:checked {
+    color: #007bff;
+}
+
+.payment-methods input[type="radio"]:checked~* {
+    font-weight: bold;
+}

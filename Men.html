@@ -1,0 +1,259 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <link rel="stylesheet" href="index.css">
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/jquery/3.7.1/jquery.min.js"
+    integrity="sha512-v2CJ7UaYy4JwqLDIrZUI/4hqeoQieOmAZNXBeQyjo21dadnwR+8ZaIJVT8EE2iyI61OV8e6M8PP2/4hpQINQ/g=="
+    crossorigin="anonymous" referrerpolicy="no-referrer"></script>
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/7.0.0/css/all.min.css"
+    integrity="sha512-DxV+EoADOkOygM4IR9yXP8Sb2qwgidEmeqAEmDKIOfPRQZOWbXCzLC6vjbZyy0vPisbH2SyW27+ddLVCN+OMzQ=="
+    crossorigin="anonymous" referrerpolicy="no-referrer" />
+  <title>JK SHOPS</title>
+  <link rel="icon" href="1.png">
+</head>
+
+<body>
+  <nav class="navbar">
+    <div class="logo">
+      <h1>JK SHOPS</h1>
+    </div>
+    <div class="search-container">
+      <input type="text" id="searchInput" placeholder="Search products...">
+      <button id="searchBtn"><i class="fas fa-search"></i></button>
+    </div>
+    <ul class="menu">
+      <li><a href="index.html" class="active">Home</a></li>
+      <li><a href="#">Electronics</a>
+        <ul>
+          <li><a href="Mobiles.html">Mobiles</a></li>
+          <li><a href="Accessories.html">Accessories</a></li>
+        </ul>
+      </li>
+      <li><a href="">Home Appliances</a>
+        <ul>
+          <li><a href="Kitchen.html">Kitchen</a></li>
+          <li><a href="LivingRoom.html">Living Room</a></li>
+          <li><a href="Bedroom.html">Bedroom</a></li>
+        </ul>
+      </li>
+      <li><a href="">Fashion</a>
+        <ul>
+          <li><a href="Men.html">Men</a></li>
+          <li><a href="Woman.html">Women</a></li>
+          <li><a href="Kids.html">Kids</a></li>
+        </ul>
+      </li>
+      <li class="cart-icon">
+        <a href="cart.html"><i class="fas fa-shopping-cart"></i></a>
+        <span id="cartCount" class="cart-count">0</span>
+      </li>
+      <li><a href="1log.html">Logout</a></li>
+    </ul>
+    <!-- for responsive button-->
+    <div class="menu-btn">
+      <i class="fa fa-bars"></i>
+    </div>
+  </nav>
+  <section class="sec">
+    <div class="products">
+      <!--Card Start-->
+      <div class="card" data-name="Raymond Shirt" data-price="999" data-stock="5">
+        <div class="img"><img src="men1.png" alt="Raymond Shirt"></div>
+        <div class="title">Raymond Shirt</div>
+        <div class="box">
+          <div class="price">₹ 999</div>
+          <button class="btn cart-btn">Add to Cart</button>
+          <button class="btn">Buy Now</button>
+        </div>
+      </div>
+      <!--Card end-->
+
+      <!--Card Start-->
+      <div class="card" data-name="Peter England Trousers" data-price="899" data-stock="5">
+        <div class="img"><img src="men2.png" alt="Peter England Trousers"></div>
+        <div class="title">Peter England Trousers</div>
+        <div class="box">
+          <div class="price">₹ 899</div>
+          <button class="btn cart-btn">Add to Cart</button>
+          <button class="btn">Buy Now</button>
+        </div>
+      </div>
+      <!--Card end-->
+
+      <!--Card Start-->
+      <div class="card" data-name="US Polo T Shirt" data-price="499" data-stock="5">
+        <div class="img"><img src="men3.png" alt="US Polo T Shirt"></div>
+        <div class="title">US Polo T Shirt</div>
+        <div class="box">
+          <div class="price">₹ 499</div>
+          <button class="btn cart-btn">Add to Cart</button>
+          <button class="btn">Buy Now</button>
+        </div>
+      </div>
+      <!--Card end-->
+
+      <!--Card Start-->
+      <div class="card" data-name="Polo T Shirt" data-price="599" data-stock="5">
+        <div class="img"><img src="men4.png" alt="Polo T Shirt"></div>
+        <div class="title">Polo T Shirt</div>
+        <div class="box">
+          <div class="price">₹ 599</div>
+          <button class="btn cart-btn">Add to Cart</button>
+          <button class="btn">Buy Now</button>
+        </div>
+      </div>
+      <!--Card end-->
+
+      <!--Card Start-->
+      <div class="card" data-name="Sherwani Set" data-price="5999" data-stock="5">
+        <div class="img"><img src="men5.png" alt="Sherwani Set"></div>
+        <div class="title">Sherwani Set</div>
+        <div class="box">
+          <div class="price">₹ 5,999</div>
+          <button class="btn cart-btn">Add to Cart</button>
+          <button class="btn">Buy Now</button>
+        </div>
+      </div>
+      <!--Card end-->
+
+      <!--Card Start-->
+      <div class="card" data-name="Cotton Blend Coat" data-price="8999" data-stock="5">
+        <div class="img"><img src="men6.png" alt="Cotton Blend Coat"></div>
+        <div class="title">Cotton Blend Coat</div>
+        <div class="box">
+          <div class="price">₹ 8,999</div>
+          <button class="btn cart-btn">Add to Cart</button>
+          <button class="btn">Buy Now</button>
+        </div>
+      </div>
+      <!--Card end-->
+
+      <!--Card Start-->
+      <div class="card" data-name="Bata Men's Shoes" data-price="599" data-stock="5">
+        <div class="img"><img src="men7.png" alt="Bata Men's Shoes"></div>
+        <div class="title">Bata Men's Shoes</div>
+        <div class="box">
+          <div class="price">₹ 599</div>
+          <button class="btn cart-btn">Add to Cart</button>
+          <button class="btn">Buy Now</button>
+        </div>
+      </div>
+      <!--Card end-->
+
+      <!--Card Start-->
+      <div class="card" data-name="Fastrack Men's Watch" data-price="1449" data-stock="5">
+        <div class="img"><img src="men8.png" alt="Fastrack Men's Watch"></div>
+        <div class="title">Fastrack Men's Watch</div>
+        <div class="box">
+          <div class="price">₹ 1,449</div>
+          <button class="btn cart-btn">Add to Cart</button>
+          <button class="btn">Buy Now</button>
+        </div>
+      </div>
+      <!--Card end-->
+
+      <!--Card Start-->
+      <div class="card" data-name="Traditional Shirt & Dhoti Set" data-price="1950" data-stock="5">
+        <div class="img"><img src="men9.png" alt="Traditional Shirt & Dhoti Set"></div>
+        <div class="title">Traditional Shirt & Dhoti Set</div>
+        <div class="box">
+          <div class="price">₹ 1,950</div>
+          <button class="btn cart-btn">Add to Cart</button>
+          <button class="btn">Buy Now</button>
+        </div>
+      </div>
+      <!--Card end-->
+
+      <!--Card Start-->
+      <div class="card" data-name="Titan Man's Watch" data-price="1699" data-stock="5">
+        <div class="img"><img src="men10.png" alt="Titan Man's Watch"></div>
+        <div class="title">Titan Man's Watch</div>
+        <div class="box">
+          <div class="price">₹ 1,699</div>
+          <button class="btn cart-btn">Add to Cart</button>
+          <button class="btn">Buy Now</button>
+        </div>
+      </div>
+      <!--Card end-->
+
+      <!--Card Start-->
+      <div class="card" data-name="Nike Sports Shoes" data-price="4499" data-stock="5">
+        <div class="img"><img src="men11.png" alt="Nike Sports Shoes"></div>
+        <div class="title">Nike Sports Shoes</div>
+        <div class="box">
+          <div class="price">₹ 4,499</div>
+          <button class="btn cart-btn">Add to Cart</button>
+          <button class="btn">Buy Now</button>
+        </div>
+      </div>
+      <!--Card end-->
+
+      <!--Card Start-->
+      <div class="card" data-name="Men Sports Sandal" data-price="849" data-stock="5">
+        <div class="img"><img src="men12.png" alt="Men's sports sandal"></div>
+        <div class="title">Men Sports Sandal</div>
+        <div class="box">
+          <div class="price">₹ 849</div>
+          <button class="btn cart-btn">Add to Cart</button>
+          <button class="btn">Buy Now</button>
+        </div>
+      </div>
+      <!--Card end-->
+    </div>
+  </section>
+  <footer>
+    <p>Copyright at <a href="">JK SHOPS</a></p>
+  </footer>
+  <script>
+    function updateCartCount() {
+      const cart = JSON.parse(localStorage.getItem('cartItems') || '[]');
+      const totalItems = cart.reduce((sum, item) => sum + item.quantity, 0);
+      document.getElementById('cartCount').textContent = totalItems;
+    }
+
+    document.addEventListener('DOMContentLoaded', () => {
+      updateCartCount();
+    });
+
+    document.querySelectorAll('.cart-btn').forEach(button => {
+      button.addEventListener('click', function () {
+        const card = button.closest('.card');
+        let stock = parseInt(card.dataset.stock);
+
+        if (stock > 0) {
+          const name = card.dataset.name;
+          const price = card.dataset.price;
+
+          let cart = JSON.parse(localStorage.getItem('cartItems') || '[]');
+
+          const existingProduct = cart.find(item => item.name === name);
+          if (existingProduct) {
+            existingProduct.quantity += 1;
+          } else {
+            cart.push({ name, price, quantity: 1 });
+          }
+
+          localStorage.setItem('cartItems', JSON.stringify(cart));
+
+          stock--;
+          card.dataset.stock = stock;
+          alert(name + ' added to cart! Remaining stock: ' + stock);
+
+          if (stock === 0) {
+            button.disabled = true;
+            button.innerText = 'Out of Stock';
+          }
+
+          updateCartCount();
+        } else {
+          alert('Sorry, this product is out of stock!');
+        }
+      });
+    });
+  </script>
+</body>
+
+</html>

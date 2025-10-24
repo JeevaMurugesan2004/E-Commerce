@@ -1,0 +1,55 @@
+<!DOCTYPE html>
+<html>
+
+<head>
+    <title>Student Registration</title>
+    <link rel="stylesheet" href="1Reg.css">
+</head>
+
+<body>
+    <form id="regForm">
+        <h2>STUDENT REGISTRATION</h2>
+
+        <label>Name:</label><br>
+        <input type="text" id="username" required><br>
+
+        <label>Email:</label><br>
+        <input type="email" id="email" required><br>
+
+        <label>Password:</label><br>
+        <input type="password" id="password" required><br>
+
+        <label>Confirm Password:</label><br>
+        <input type="password" id="confirmPassword" required><br><br>
+
+        <input type="submit" value="Register"><br><br>
+        <p>Already have an account? <a href="1log.html">Login here</a></p>
+    </form>
+
+    <script>
+        const regForm = document.getElementById('regForm');
+
+        regForm.addEventListener('submit', function (e) {
+            e.preventDefault();
+
+            const username = document.getElementById('username').value.trim();
+            const email = document.getElementById('email').value.trim();
+            const password = document.getElementById('password').value;
+            const confirmPassword = document.getElementById('confirmPassword').value;
+
+            if (password !== confirmPassword) {
+                alert("Passwords do not match!");
+                return;
+            }
+
+            localStorage.setItem('username', username);
+            localStorage.setItem('email', email);
+            localStorage.setItem('password', password);
+
+            alert("Registration successful!");
+            window.location.href = "1log.html";
+        });
+    </script>
+</body>
+
+</html>

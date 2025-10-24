@@ -1,0 +1,231 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Cart - JK SHOPS</title>
+    <link rel="icon" href="images/1.png" />
+    <link rel="stylesheet" href="cart.css" />
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/7.0.0/css/all.min.css"
+        integrity="sha512-DxV+EoADOkOygM4IR9yXP8Sb2qwgidEmeqAEmDKIOfPRQZOWbXCzLC6vjbZyy0vPisbH2SyW27+ddLVCN+OMzQ=="
+        crossorigin="anonymous" referrerpolicy="no-referrer" />
+</head>
+
+<body>
+    <!-- Navbar -->
+    <nav class="navbar">
+        <div class="logo">
+            <h1>JK SHOPS</h1>
+        </div>
+        <ul class="menu">
+            <li><a href="index.html" class="active">Home</a></li>
+            <li><a href="cart.html" class="active"><i class="fas fa-shopping-cart"></i> Cart</a></li>
+        </ul>
+    </nav>
+
+    <!-- Cart Section -->
+    <main class="sec">
+        <h2>Your Cart</h2>
+        <div class="products" id="cartContainer"></div>
+        <div id="totalPrice"></div>
+        <div style="text-align:right; margin:20px;">
+            <button id="proceedPayment" class="btn" style="display:none;">Proceed to Payment</button>
+        </div>
+    </main>
+
+    <!-- Payment Modal -->
+    <div class="payment-modal" id="paymentModal" style="display:none;">
+        <div class="payment-content">
+            <span id="closePayment">&times;</span>
+            <h3>Payment Details</h3>
+
+            <form id="paymentForm">
+                <!-- Address Section -->
+                <h4>Delivery Address</h4>
+                <input type="text" id="fullname" placeholder="Full Name" required />
+                <input type="text" id="address" placeholder="Street Address" required />
+
+                <div class="row">
+                    <input type="text" id="city" placeholder="City" required />
+                    <input type="text" id="state" placeholder="State" required />
+                </div>
+
+                <div class="row">
+                    <input type="text" id="pincode" placeholder="Pincode" required />
+                    <input type="text" id="phone" placeholder="Mobile Number" required />
+                </div>
+
+                <!-- Payment Options -->
+                <h4>Payment Method</h4>
+                <div class="payment-methods">
+                    <label class="method">
+                        <input type="radio" name="method" value="upi" checked>
+                        <i class="fas fa-mobile-alt"></i> UPI
+                    </label>
+                    <label class="method">
+                        <input type="radio" name="method" value="card">
+                        <i class="fas fa-credit-card"></i> Card
+                    </label>
+                    <label class="method">
+                        <input type="radio" name="method" value="bank">
+                        <i class="fas fa-university"></i> Bank
+                    </label>
+                    <label class="method">
+                        <input type="radio" name="method" value="cod">
+                        <i class="fas fa-truck"></i> COD
+                    </label>
+                </div>
+
+                <div id="upiSection">
+                    <p>Scan UPI QR Code or Enter UPI ID:</p>
+                    <img src="images/QR CODE.png" alt="UPI QR" style="width:150px; margin:10px 0;" />
+                    <input type="text" placeholder="Enter UPI ID" />
+                </div>
+
+                <div id="cardSection" style="display:none;">
+                    <input type="text" placeholder="Card Holder Name" /><br />
+                    <input type="number" placeholder="Card Number" /><br />
+                    <input type="text" placeholder="Expiry Date (MM/YY)" /><br />
+                    <input type="number" placeholder="CVV" />
+                </div>
+
+                <div id="bankSection" style="display:none;">
+                    <select required>
+                        <option>Select Bank</option>
+                        <option>HDFC Bank</option>
+                        <option>SBI</option>
+                        <option>ICICI Bank</option>
+                        <option>Axis Bank</option>
+                    </select>
+                </div>
+
+                <button type="submit" class="btn">Pay Now</button>
+                <p id="successMsg">Payment Successful!</p>
+            </form>
+        </div>
+    </div>
+
+    <!-- Footer -->
+    <footer>
+        <p>Copyright &copy; <a href="index.html">@JK SHOPS</a></p>
+    </footer>
+
+    <!-- Cart + Payment Script -->
+    <script>
+        let cart = JSON.parse(localStorage.getItem("cartItems") || "[]");
+        const container = document.getElementById("cartContainer");
+        const totalPriceEl = document.getElementById("totalPrice");
+        const paymentBtn = document.getElementById("proceedPayment");
+        const paymentModal = document.getElementById("paymentModal");
+        const closePayment = document.getElementById("closePayment");
+        const paymentForm = document.getElementById("paymentForm");
+        const successMsg = document.getElementById("successMsg");
+
+        function renderCart() {
+            container.innerHTML = "";
+            let total = 0;
+
+            if (cart.length === 0) {
+                container.innerHTML = "<p style='text-align:center;'>Your cart is empty!</p>";
+                totalPriceEl.innerText = "";
+                paymentBtn.style.display = "none";
+                return;
+            }
+
+            paymentBtn.style.display = "inline-block";
+            cart.forEach((item, index) => {
+                total += parseInt(item.price) * item.quantity;
+                const card = document.createElement("div");
+                card.className = "card";
+                card.innerHTML = `
+          <div class="title">${item.name}</div>
+          <div class="box">
+              <div class="price">₹ ${item.price}</div>
+              <div>
+                  Quantity:
+                  <button class="qty-btn" data-index="${index}" data-action="decrease">-</button>
+                  <span id="qty-${index}">${item.quantity}</span>
+                  <button class="qty-btn" data-index="${index}" data-action="increase">+</button>
+              </div>
+              <button class="btn remove-btn" data-index="${index}">Remove</button>
+          </div>
+      `;
+                container.appendChild(card);
+            });
+
+            totalPriceEl.innerText = "Total: ₹ " + total;
+        }
+
+        // Quantity and remove
+        container.addEventListener("click", (e) => {
+            const index = e.target.dataset.index;
+            const action = e.target.dataset.action;
+
+            if (e.target.classList.contains("qty-btn")) {
+                if (action === "increase") {
+                    cart[index].quantity += 1;
+                } else if (action === "decrease" && cart[index].quantity > 1) {
+                    cart[index].quantity -= 1;
+                }
+                localStorage.setItem("cartItems", JSON.stringify(cart));
+                renderCart();
+            }
+
+            if (e.target.classList.contains("remove-btn")) {
+                cart.splice(index, 1);
+                localStorage.setItem("cartItems", JSON.stringify(cart));
+                renderCart();
+            }
+        });
+
+        // Payment modal toggle
+        paymentBtn.addEventListener("click", () => {
+            paymentModal.style.display = "flex";
+        });
+        closePayment.addEventListener("click", () => {
+            paymentModal.style.display = "none";
+        });
+
+        // Payment method toggle
+        const upiSection = document.getElementById("upiSection");
+        const cardSection = document.getElementById("cardSection");
+        const bankSection = document.getElementById("bankSection");
+
+        paymentForm.addEventListener("change", (e) => {
+            if (e.target.name === "method") {
+                upiSection.style.display = e.target.value === "upi" ? "block" : "none";
+                cardSection.style.display = e.target.value === "card" ? "block" : "none";
+                bankSection.style.display = e.target.value === "bank" ? "block" : "none";
+            }
+        });
+
+        // Handle payment submit
+        paymentForm.addEventListener("submit", (e) => {
+            e.preventDefault();
+
+            // Simple address check
+            const requiredFields = ["fullname", "address", "city", "state", "pincode", "phone"];
+            for (let id of requiredFields) {
+                if (!document.getElementById(id).value.trim()) {
+                    alert("Please fill all address fields before proceeding.");
+                    return;
+                }
+            }
+
+            successMsg.style.display = "block";
+            setTimeout(() => {
+                successMsg.style.display = "none";
+                paymentModal.style.display = "none";
+                localStorage.removeItem("cartItems");
+                cart = [];
+                renderCart();
+                alert("Payment Successful!");
+            }, 1500);
+        });
+
+        renderCart();
+    </script>
+</body>
+
+</html>
